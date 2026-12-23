@@ -1,0 +1,145 @@
+{
+  "dataset": "scifact",
+  "num_docs": 5183,
+  "num_queries": 300,
+  "config": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "bm25_b": 0.8,
+    "bm25_k1": 1.5,
+    "rrf_k": 60,
+    "top_k": 100
+  },
+  "arms": {
+    "arcvester_bm25": {
+      "metrics": {
+        "ndcg@10": {
+          "mean": 0.6299,
+          "ci95": [
+            0.5847,
+            0.6742
+          ]
+        },
+        "recall@10": {
+          "mean": 0.7543,
+          "ci95": [
+            0.7011,
+            0.7978
+          ]
+        },
+        "recall@100": {
+          "mean": 0.8937,
+          "ci95": [
+            0.858,
+            0.926
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.5948,
+          "ci95": [
+            0.5468,
+            0.6406
+          ]
+        }
+      },
+      "index_sec": 2.02,
+      "rss_mb": 1045.5,
+      "latency_ms": {
+        "p50": 3.25,
+        "p95": 9.91
+      }
+    },
+    "dense:sentence-transformers/all-MiniLM-L6-v2": {
+      "metrics": {
+        "ndcg@10": {
+          "mean": 0.6451,
+          "ci95": [
+            0.6048,
+            0.6914
+          ]
+        },
+        "recall@10": {
+          "mean": 0.7833,
+          "ci95": [
+            0.74,
+            0.8287
+          ]
+        },
+        "recall@100": {
+          "mean": 0.925,
+          "ci95": [
+            0.8933,
+            0.9534
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.6047,
+          "ci95": [
+            0.5559,
+            0.6496
+          ]
+        }
+      },
+      "encode_sec": 166.09,
+      "latency_ms": {
+        "p50": 10.03,
+        "p95": 11.42
+      }
+    },
+    "hybrid_rrf:sentence-transformers/all-MiniLM-L6-v2": {
+      "metrics": {
+        "ndcg@10": {
+          "mean": 0.6702,
+          "ci95": [
+            0.6285,
+            0.7134
+          ]
+        },
+        "recall@10": {
+          "mean": 0.8111,
+          "ci95": [
+            0.7655,
+            0.8503
+          ]
+        },
+        "recall@100": {
+          "mean": 0.9567,
+          "ci95": [
+            0.9317,
+            0.9783
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.6299,
+          "ci95": [
+            0.5835,
+            0.6742
+          ]
+        }
+      },
+      "latency_ms": {
+        "p50": 13.37,
+        "p95": 20.63
+      }
+    }
+  },
+  "paired_ndcg10_deltas": {
+    "hybrid_minus_dense": {
+      "delta": 0.0251,
+      "ci95": [
+        -0.0007,
+        0.0484
+      ],
+      "significant": false
+    },
+    "hybrid_minus_bm25": {
+      "delta": 0.0402,
+      "ci95": [
+        0.0164,
+        0.0646
+      ],
+      "significant": true
+    }
+  },
+  "rss_mb": 1218.3,
+  "peak_rss_mb": 1816.4
+}

@@ -1,0 +1,26 @@
+.venv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Symlinked shared assets from /home/rahul/searchis
+legacy_engine
+dataset
+data/
+kaggle/
+judge_runs
+judge_runs_306
+
+# Local run outputs and caches
+runs/
+*.pkl
+*.npy
+*.npz
+*.index
+*.onnx
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.bin

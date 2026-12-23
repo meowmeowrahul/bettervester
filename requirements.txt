@@ -1,0 +1,10 @@
+fastapi>=0.95.0
+uvicorn>=0.20.0
+numpy>=1.22.0
+torch>=2.1.0
+transformers>=4.51.0
+sentence-transformers>=3.3.0
+faiss-cpu>=1.8.0  # For CUDA FAISS, install faiss-gpu-cu12 or conda faiss-gpu
+psutil>=5.9.0
+pyarrow>=15.0.0
+

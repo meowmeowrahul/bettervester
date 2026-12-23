@@ -1,0 +1,42 @@
+{
+  "dataset": "scifact",
+  "pipeline": "dense:sentence-transformers/all-MiniLM-L6-v2",
+  "num_docs": 5183,
+  "num_queries": 300,
+  "metrics": {
+    "ndcg@10": {
+      "mean": 0.6451,
+      "ci95": [
+        0.6004,
+        0.6896
+      ]
+    },
+    "recall@10": {
+      "mean": 0.7833,
+      "ci95": [
+        0.7353,
+        0.8273
+      ]
+    },
+    "recall@100": {
+      "mean": 0.925,
+      "ci95": [
+        0.8933,
+        0.9517
+      ]
+    },
+    "mrr@10": {
+      "mean": 0.6047,
+      "ci95": [
+        0.5599,
+        0.6528
+      ]
+    }
+  },
+  "encode_sec": 177.88,
+  "latency_ms": {
+    "p50": 11.06,
+    "p95": 15.69
+  },
+  "rss_mb": 1169.8
+}
