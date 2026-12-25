@@ -8,7 +8,7 @@
 # after attaching your curated dataset + qwen3_150k_embs input (adjust paths below).
 set -euo pipefail
 
-REPO_DIR="${REPO_DIR:-/kaggle/working/bettervester}"
+REPO_DIR="${REPO_DIR:-/kaggle/working/repo}"
 CURATED_DIR="${CURATED_DIR:-/kaggle/input/arxiv-silver-synth-curated}"
 QWEN3_150K_DIR="${QWEN3_150K_DIR:-/kaggle/input/qwen3-150k-embs}"
 BEIR_DIR="${BEIR_DIR:-/kaggle/working/beir_data}"
