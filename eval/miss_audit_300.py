@@ -4,7 +4,7 @@
 Finds every query in `curated_300` where the locked global `PISA + Qwen3-0.6B`
 system misses rank #1 (`rank1_doc_id not in qrels[qid]`), joins against
 `data/beir/arxiv_silver_synth_full_audit/pools_306_key.jsonl` and
-`judge_runs_306/gpt-6-luna_seed{1,2}.jsonl`, and classifies each rank-1 paper as:
+`data/judge_runs/full_306/gpt-6-luna_seed{1,2}.jsonl`, and classifies each rank-1 paper as:
   - `judged_in_pool` (with seed1/seed2 grades & reasons vs canonical target)
   - `out_of_pool_pisa_only` (absent from `pools_306_key.jsonl` and retrieved only by PISA)
   - `out_of_pool_dense_only` / `out_of_pool_both` / `out_of_pool_unknown`
@@ -358,7 +358,7 @@ def main(argv: list[str] | None = None) -> int:
         "--pool-key",
         default="data/beir/arxiv_silver_synth_full_audit/pools_306_key.jsonl",
     )
-    p.add_argument("--judge-dir", default="judge_runs_306")
+    p.add_argument("--judge-dir", default="data/judge_runs/full_306")
     p.add_argument("--cache-dir", default="runs/tmp_cache")
     p.add_argument("--sensitivity-regime", default=None)
     p.add_argument("--judge-model-tag", default="gpt-6-luna")

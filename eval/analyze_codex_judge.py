@@ -28,7 +28,7 @@ DEFAULT_HUMAN_PATH = (
 DEFAULT_MANIFEST_PATH = (
     REPO_ROOT / "data" / "beir" / "arxiv_silver_synth" / "silver_manifest.json"
 )
-DEFAULT_JUDGE_DIR = REPO_ROOT / "judge_runs"
+DEFAULT_JUDGE_DIR = REPO_ROOT / "data" / "judge_runs" / "pilot_50"
 
 
 def load_dropped_qids_from_manifest(manifest_path: Path) -> set[str]:

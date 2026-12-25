@@ -88,13 +88,17 @@ REQUIRED_BINARIES = (
 FORBIDDEN_SYMLINK_RELPATHS = (
     ".venv",
     "legacy_engine",
-    "dataset",
-    "data/processed/subset_150k.parquet",
+    "data/raw",
+    "data/processed",
     "data/beir",
+    "data/judge_runs",
+    "data/arcvester_bm25",
     "kaggle/beir_cache",
+    "kaggle/beir_data",
+    "kaggle/beir_embs",
+    "kaggle/beir_results",
     "kaggle/qwen3_150k_embs",
-    "judge_runs",
-    "judge_runs_306",
+    "kaggle/rankings",
 )
 
 _BATCH_MS_RE = re.compile(r"Time taken to process queries:\s*(\d+(?:\.\d+)?)ms")

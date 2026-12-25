@@ -151,7 +151,7 @@ def load_beir(
         if not os.path.exists(ds_dir):
             if dataset_name in LOCAL_DATASETS:
                 raise FileNotFoundError(
-                    f"Missing local dataset {ds_dir}. Generate it first with: "
+                    f"Missing local dataset {ds_dir}. Generate it first from /home/rahul/searchis with: "
                     "python eval/build_golden_benchmark.py"
                 )
             zip_path = os.path.join(cache_dir, f"{dataset_name}.zip")
@@ -375,6 +375,24 @@ def run_bm25_arm(
 
     index_sec = 0.0
     needs_rebuild = True
+    if not (os.path.exists(index_path) and os.path.exists(meta_path)):
+        central_index = os.path.join(
+            REPO_ROOT, "data", "arcvester_bm25", dataset_name, "arcvester_bm25.pkl"
+        )
+        central_meta = central_index + ".meta.json"
+        if os.path.exists(central_index) and os.path.exists(central_meta):
+            try:
+                cmeta = json.loads(Path(central_meta).read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                cmeta = None
+            if (
+                isinstance(cmeta, dict)
+                and cmeta.get("corpus_sha256") == expected_corpus_sha
+                and cmeta.get("num_docs") == len(corpus)
+                and cmeta.get("index_sha256") == sha256_file(central_index)
+            ):
+                index_path = central_index
+                meta_path = central_meta
     if os.path.exists(index_path) and os.path.exists(meta_path):
         try:
             meta = json.loads(Path(meta_path).read_text(encoding="utf-8"))

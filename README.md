@@ -4,12 +4,14 @@ Phase 2 workspace for the redesigned BM25 engine, hard-negative mining, Matryosh
 
 ## Layout
 
-- **`creatia/`** — New BM25 implementation and Phase 2 training/indexing code , lexical pipeline name
-- **`croatia/`** — The to be trained model name
-- **`eval/`** — Editable copy of the evaluation harness, pool builder, judge scripts, and scorecard comparator.
-- **`eval/results/` & `eval/results_curated_300/`** — Copied frozen Arcvester 1.0 baseline JSON scorecards for paired comparisons (`.bm25_cache` intentionally omitted).
-- **`runs/`** — Local writable directory for new BM25 indexes, caches, checkpoints, and scorecards.
-- **`arcvester_2.0_plan.md`, `build_dataset.py`, `audit-dataset.py`, `review_ui.py`, `optimaztion-decisions.txt`, `requirements.txt`** — Copied from `/home/rahul/searchis` (original repo stays clean at `f4b7007`).
+- **`creatia/`** — New BM25 implementation (PISA wrapper) and Phase 2 lexical indexing code.
+- **`croatia/`** — The to-be-trained model workspace.
+- **`docs/`** — `arcvester_2.0_plan.md` and `pisa_fusion_benchmarks.md`.
+- **`eval/`** — Active evaluation harness, fusion sweep, lock/miss-audit tooling, `analyze_codex_judge.py` (imported by `miss_audit_300.py`), scorecard comparator, and tests.
+- **`eval/results/` & `eval/results_curated_300/`** — Copied frozen Arcvester 1.0 baseline JSON scorecards for paired comparisons.
+- **`scripts/`** — Kaggle GPU runner (`kaggle_run_beir_dense.sh`).
+- **`runs/`** — Local writable directory for new BM25 indexes, caches, checkpoints, and organized scorecards (`runs/pisa_eval/{arcvester_bm25,dense_baselines,depth_fusion_check,k1b_sweep,legacy_r1,locked_sweeps,logs,miss_audits,rankings,rankings_k1b,stopword_ablation}/`).
+- **Deleted/archived files** are moved into local gitignored `.bin/` (never permanently removed). Shared dataset/review scripts (`scripts/{audit_dataset,build_dataset,review_ui}.py`) and v1 judge/pool scripts live solely in `/home/rahul/searchis`.
 
 ## Symlinked Shared Assets (Treat as Read-Only)
 
@@ -17,13 +19,14 @@ Phase 2 workspace for the redesigned BM25 engine, hard-negative mining, Matryosh
 | :--- | :--- |
 | `.venv` | `/home/rahul/searchis/.venv` |
 | `legacy_engine` | `/home/rahul/searchis/core_engine` |
-| `dataset` | `/home/rahul/searchis/dataset` |
-| `data/processed/subset_150k.parquet` | `/home/rahul/searchis/data/processed/subset_150k.parquet` |
+| `data/raw` | `/home/rahul/searchis/data/raw` |
+| `data/processed/{corpus_clean,subset_150k}.parquet` | `/home/rahul/searchis/data/processed/{corpus_clean,subset_150k}.parquet` |
 | `data/beir/*` | `/home/rahul/searchis/data/beir/{scifact,arxiv_silver_synth*}` |
-| `kaggle/beir_cache`, `kaggle/qwen3_150k_embs` | `/home/rahul/searchis/kaggle/...` |
-| `judge_runs`, `judge_runs_306` | `/home/rahul/searchis/judge_runs{,_306}` |
+| `data/arcvester_bm25` | `/home/rahul/searchis/data/arcvester_bm25` |
+| `data/judge_runs/{pilot_50,full_306}` | `/home/rahul/searchis/data/judge_runs/{pilot_50,full_306}` |
+| `kaggle/{beir_cache,beir_data,beir_embs,beir_results,qwen3_150k_embs,rankings}` | `/home/rahul/searchis/kaggle/...` |
 
-> **Warning:** Never pass a symlinked directory (`kaggle/beir_cache`, `data/beir/*`) as a writable `--cache-dir` or `--output-dir`, or writes will mutate `/home/rahul/searchis`. Always write new indexes and scorecards under `runs/` (or another local directory inside `/home/rahul/bettervester`).
+> **Warning:** Never pass a symlinked directory (`kaggle/*`, `data/beir/*`, `data/arcvester_bm25`, `data/judge_runs/*`) as a writable `--cache-dir` or `--output-dir`, or writes will mutate `/home/rahul/searchis`. Always write new indexes and scorecards under `runs/` (or another local directory inside `/home/rahul/bettervester`).
 
 ## Baseline Compatibility (`legacy_engine`)
 

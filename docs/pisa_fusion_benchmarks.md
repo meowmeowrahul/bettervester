@@ -59,9 +59,9 @@ Best fusion delta is measured against the **stronger single arm** (`bm25_only` o
 
 ## 4. Historical Source Reports
 
-- `curated_300`: `runs/pisa_eval/fusion_curated300_pisa_r2_nosw_qwen3.json`, `runs/pisa_eval/fusion_curated300_pisa_r2_lucene33_qwen3.json`
-- Stopword comparisons: `runs/pisa_eval/compare_scifact_sw_lucene33.json`, `runs/pisa_eval/compare_arxiv150k_sw_lucene33.json`, `runs/pisa_eval/compare_scidocs_sw_lucene33.json`, `runs/pisa_eval/compare_trec_covid_sw_lucene33.json`
-- BEIR fusion sweeps: `runs/pisa_eval/fusion_{scifact,scidocs,trec-covid}_pisa_r2_{nosw,lucene33}_*.json`
+- `curated_300`: `runs/pisa_eval/stopword_ablation/fusion_curated300_pisa_r2_nosw_qwen3.json`, `runs/pisa_eval/stopword_ablation/fusion_curated300_pisa_r2_lucene33_qwen3.json`
+- Stopword comparisons: `runs/pisa_eval/stopword_ablation/compare_scifact_sw_lucene33.json`, `runs/pisa_eval/stopword_ablation/compare_arxiv150k_sw_lucene33.json`, `runs/pisa_eval/stopword_ablation/compare_scidocs_sw_lucene33.json`, `runs/pisa_eval/stopword_ablation/compare_trec_covid_sw_lucene33.json`
+- BEIR fusion sweeps: `runs/pisa_eval/stopword_ablation/fusion_{scifact,scidocs,trec-covid}_pisa_r2_{nosw,lucene33}_*.json`
 
 ---
 
@@ -69,7 +69,7 @@ Best fusion delta is measured against the **stronger single arm** (`bm25_only` o
 
 ## 5. Verified Data Provenance, Embedding Parity & Resolved Model Artifacts
 
-- **Full arXiv Corpus Scale:** `dataset/processed/corpus_clean.parquet` contains **`3,268,322` rows (`3.27M`)** — full-scale Phase 2+ evaluations target `3.27M` documents rather than `3.06M`.
+- **Full arXiv Corpus Scale:** `data/processed/corpus_clean.parquet` contains **`3,268,322` rows (`3.27M`)** — full-scale Phase 2+ evaluations target `3.27M` documents rather than `3.06M`.
 - **4/4 Bit-for-Bit SHA-256 Parity Verified** across `corpus.jsonl`, `queries.jsonl`, and `qrels/test.tsv` against Kaggle inputs (`kaggle/beir_data/*` and `data/beir/arxiv_silver_synth_curated/`):
 
 | Dataset | Docs | Queries | `corpus_sha256` | `queries_sha256` | `qrels_sha256` |
@@ -233,7 +233,7 @@ All deltas are **`(PISA + Qwen3) − (PISA + Comparator)`**:
 
 ## 9. Step 4 — Read-Only Rank-1 Miss Audits (`curated_300`) & Source Reports
 
-Audited against frozen 4-system blind two-seed `gpt-6-luna` judgments (`judge_runs_306/`, `pools_306_key.jsonl`):
+Audited against frozen 4-system blind two-seed `gpt-6-luna` judgments (`data/judge_runs/full_306/`, `pools_306_key.jsonl`):
 
 | Audit Run (`locked_config`, Scope) | S@1 (`Hits / 300`) | Rank-1 Misses | Pool Classification | Judged Relation | Target Rank #1 in BM25 / Dense | By Style (`kw / meth / q / vague`) | By Overlap (`high / med / low`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -253,5 +253,5 @@ Audited against frozen 4-system blind two-seed `gpt-6-luna` judgments (`judge_ru
   - `runs/pisa_eval/locked_fusion_summary.json`
   - `runs/pisa_eval/depth_fusion_check/{curated300,scifact,scidocs,trec_covid}_{minilm,bge,qwen3}_d{100,200}.json`
 - Step 4 read-only miss audits:
-  - `runs/pisa_eval/curated300_miss_audit.json` (`<=0.005` primary `convex_bm25cap_a0.15`)
-  - `runs/pisa_eval/curated300_miss_audit_sens010.json` (`<=0.010` sensitivity `convex_dbsf_a0.15`)
+  - `runs/pisa_eval/miss_audits/curated300_miss_audit.json` (`<=0.005` primary `convex_bm25cap_a0.15`)
+  - `runs/pisa_eval/miss_audits/curated300_miss_audit_sens010.json` (`<=0.010` sensitivity `convex_dbsf_a0.15`)
